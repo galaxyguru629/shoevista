@@ -2,7 +2,10 @@ import express from 'express'
 import mongoose from 'mongoose';
 import cors from 'cors'
 import dotenv from 'dotenv'
+import path from 'path';
+import { fileURLToPath } from 'url';
 import router from './routes/productRoutes.js';
+import { seedProducts } from "./seed/productSeed.js"
 
 dotenv.config()
 
@@ -15,6 +18,11 @@ app.use(express.json());
 const PORT = process.env.PORT || 5000;
 
 app.use("/api", router);
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 const connectDB = async () => {
     try {
@@ -29,6 +37,7 @@ const connectDB = async () => {
 const startServer = async () => {
     try {
         await connectDB();
+        await seedProducts();
         app.listen(PORT, () => {
             console.log(`App is listening on port ${PORT}`);
         })

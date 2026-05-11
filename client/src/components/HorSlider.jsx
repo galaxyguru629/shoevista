@@ -2,6 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useWishList } from "../context/WishListContext";
 
+const BASE_URL = import.meta.env.VITE_BASE_URL;
+
 const HorSlider = ({ product, home }) => {
     // Destructure the product properties
     const { img, title, sellPrice, mrp, discount, brand, category, rating } =
@@ -38,7 +40,7 @@ const HorSlider = ({ product, home }) => {
                 {/* Product image */}
                 <div className="xs:h-2/3 sm:h-1/2 md:h-2/3 md:w-5/6 xs:text-sm md:text-base flex items-center ">
                     <Link to={`/product-details/${product._id}`}>
-                        <img src={img} alt={title} />
+                        <img src={`${BASE_URL}${img}`} alt={title} />
                     </Link>
                 </div>
 
